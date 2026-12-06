@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mi perfil</title>
+</head>
+<body>
+  <h1 id="nombre">Cargando...</h1>
+
+  <h2>Hobbies</h2>
+  <ul id="hobbies"></ul>
+
+  <h2>Skills</h2>
+  <ul id="skills"></ul>
+
+  <script>
+    fetch("/api/profile")                    // 1. le pide los datos al servidor
+      .then((res) => res.json())             // 2. los convierte a objeto
+      .then((perfil) => {                    // 3. los pone en la página
+        document.getElementById("nombre").textContent = perfil.name;
+
+        perfil.hobbies.forEach((hobby) => {
+          document.getElementById("hobbies").innerHTML += `<li>${hobby}</li>`;
+        });
+
+        perfil.skills.forEach((skill) => {
+          document.getElementById("skills").innerHTML += `<li>${skill}</li>`;
+        });
+      });
+  </script>
+</body>
+</html>
