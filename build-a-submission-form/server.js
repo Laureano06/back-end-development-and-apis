@@ -6,7 +6,7 @@ const app = express();
 
 
 
-app.use((req,res,next)=> {
+app.use((req,res,next)=> {cua
     console.log(req.method,req.url);
     next();
 });
